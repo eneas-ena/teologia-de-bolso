@@ -178,7 +178,7 @@
     padding:10px 18px;border-radius:24px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;}
   .toast.on{opacity:1;}
 </style>
-<script src="porteiro.js" data-app="Teólogo de Bolso PRO" data-versao="1.5"></script>
+<script src="porteiro.js" data-app="Teólogo de Bolso PRO" data-versao="1.6"></script>
 </head>
 <body>
 <div class="wrap">
@@ -352,7 +352,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script>
-const APP_VER = "v1.5";
+const APP_VER = "v1.6";
 const API = "/api/ask";
 const LEVEL_DESC = {
   "1":"Resumo devocional — breve e edificante.",
@@ -701,6 +701,11 @@ if(syncCod()) syncAgora(true);
 /* ---- explorar ---- */
 $("#suggest").innerHTML = SUGESTOES.map(s=>'<span class="chip">'+esc(s)+'</span>').join("");
 $$("#suggest .chip").forEach(c=> c.onclick=()=>{ $("#pergunta").value=c.textContent; irInicio(); $("#pergunta").focus(); });
+
+/* ---- link com ?q= (vindo do Canivete): já deixa o texto no campo de pesquisa ---- */
+(function(){ const q=(new URLSearchParams(location.search).get("q")||"").trim();
+  if(!q) return; history.replaceState(null,"",location.pathname);
+  $("#pergunta").value=q; irInicio(); setTimeout(()=>toast("Texto vindo do Canivete. Escolha o tipo de pesquisa."),400); })();
 
 /* ---- toast ---- */
 let toastTimer;
